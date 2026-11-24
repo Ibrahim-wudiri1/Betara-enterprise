@@ -1,0 +1,6 @@
+{
+  "name": "Betara Muhammad Enterprises",
+  "description": "Turning Agricultural Waste into Wealth — Bulk sorghum stalks, groundnut hay, and cowpea husks from Biu, Borno South, Nigeria.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

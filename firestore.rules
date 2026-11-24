@@ -1,0 +1,127 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Helpers
+    // -------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'inuwa619@gmail.com';
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidBlogCategory(cat) {
+      return cat is string
+        && cat.size() <= 40
+        && cat in ['Harvest Sourcing', 'Livestock Feed', 'Company News', 'Expansion'];
+    }
+
+    function isValidBlogPost(data) {
+      return data.keys().hasAll([
+          'title', 'slug', 'category', 'excerpt', 'content',
+          'coverImage', 'authorName', 'authorUid', 'published',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'slug', 'category', 'excerpt', 'content',
+          'coverImage', 'authorName', 'authorUid', 'published',
+          'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.slug is string && data.slug.size() >= 3 && data.slug.size() <= 160 && data.slug.matches('^[a-z0-9-]+$')
+        && isValidBlogCategory(data.category)
+        && data.excerpt is string && data.excerpt.size() >= 10 && data.excerpt.size() <= 320
+        && data.content is string && data.content.size() >= 20 && data.content.size() <= 15000
+        && data.coverImage is string && data.coverImage.size() >= 5 && data.coverImage.size() <= 500
+        && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 100
+        && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+        && data.published is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNewsletterSubscriber(data) {
+      return data.keys().hasAll(['email', 'source', 'subscribedAt'])
+        && data.keys().hasOnly(['email', 'name', 'source', 'subscribedAt'])
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 160
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && (!('name' in data) || (data.name is string && data.name.size() <= 100))
+        && data.source is string
+        && data.source.size() <= 20
+        && data.source in ['footer', 'blog']
+        && data.subscribedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: blog_posts
+    // -------------------------------------------------------------------------
+    match /blog_posts/{postId} {
+      allow get: if isValidId(postId) && (isAdmin() || existing().published == true);
+      allow list: if isAdmin() || existing().published == true;
+
+      allow create: if isValidId(postId)
+        && isAdmin()
+        && isValidBlogPost(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(postId)
+        && isAdmin()
+        && isValidBlogPost(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'slug', 'category', 'excerpt', 'content',
+          'coverImage', 'authorName', 'published', 'updatedAt'
+        ]);
+
+      allow delete: if isValidId(postId) && isAdmin();
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection: newsletter_subscribers
+    // -------------------------------------------------------------------------
+    match /newsletter_subscribers/{subscriberId} {
+      allow get: if isValidId(subscriberId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(subscriberId)
+        && isValidNewsletterSubscriber(incoming())
+        && incoming().subscribedAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isValidId(subscriberId) && isAdmin();
+    }
+  }
+}

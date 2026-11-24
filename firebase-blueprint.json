@@ -1,0 +1,130 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "Company update, field report, livestock nutrition guide, or expansion milestone published by Betara Muhammad Enterprises.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Article headline",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-safe article slug",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Editorial category",
+          "enum": ["Harvest Sourcing", "Livestock Feed", "Company News", "Expansion"],
+          "maxLength": 40
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Short article summary shown on cards",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "content": {
+          "type": "string",
+          "description": "Full article body text",
+          "minLength": 20,
+          "maxLength": 15000
+        },
+        "coverImage": {
+          "type": "string",
+          "description": "Relative local path to uploaded company asset",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Author display name",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Authenticated admin UID",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "published": {
+          "type": "boolean",
+          "description": "Whether the post is visible to public visitors"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "category",
+        "excerpt",
+        "content",
+        "coverImage",
+        "authorName",
+        "authorUid",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsletterSubscriber": {
+      "title": "Newsletter Subscriber",
+      "description": "Visitor email subscribed to Betara Muhammad Enterprises updates.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Normalized lowercase subscriber email address",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional subscriber name",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "source": {
+          "type": "string",
+          "description": "Originating signup placement",
+          "enum": ["footer", "blog"],
+          "maxLength": 20
+        },
+        "subscribedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server subscription timestamp"
+        }
+      },
+      "required": ["email", "source", "subscribedAt"]
+    }
+  },
+  "firestore": {
+    "/blog_posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Publicly readable published articles and admin-managed drafts."
+    },
+    "/newsletter_subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Write-only public newsletter subscriptions; PII readable and manageable solely by verified admin."
+    }
+  }
+}
