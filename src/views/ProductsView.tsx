@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { ArrowRight, Check, MapPin, ShieldCheck, Truck } from 'lucide-react';
-import { COMPANY_INFO, CORE_PRODUCTS, NavPage, ProductItem } from '../data/companyData';
+import {
+  AGGREGATION_CROPS,
+  COMPANY_INFO,
+  CORE_PRODUCTS,
+  NavPage,
+  NGO_PARTNERSHIP_HIGHLIGHTS,
+  ProductItem,
+} from '../data/companyData';
 import { SafeImage } from '../components/SafeImage';
 
 interface ProductsViewProps {
@@ -193,7 +200,7 @@ export function ProductsView({ onNavigate }: ProductsViewProps) {
           Pure Agricultural Residue Feed for Cattle, Goats &amp; Sheep
         </h1>
         <p className="text-base sm:text-lg text-[#526058] leading-relaxed">
-          We specialise in three high-demand agricultural by-products: Sorghum Stalks, Groundnut Hay, and Cowpea Husks. Every product is sold separately in its natural form without mixing.
+          We specialise in three high-demand agricultural by-products—Sorghum Stalks, Groundnut Hay, and Cowpea Husks—sold separately in natural form, alongside NGO and corporate contract aggregation for soya beans, maize, groundnut, millet, and rice.
         </p>
       </header>
 
@@ -206,6 +213,114 @@ export function ProductsView({ onNavigate }: ProductsViewProps) {
             onOrder={(productName) => onNavigate('contact', productName)}
           />
         ))}
+      </section>
+
+      {/* Farm Product Aggregation Catalog (NGO & Corporate Partnerships) */}
+      <section className="space-y-8 pt-4 border-t border-[#E4E0D5]" aria-label="NGO and corporate crop aggregation catalog">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-2 max-w-3xl">
+            <p className="text-xs font-medium text-[#0D5C2E] uppercase tracking-wider">
+              NGO &amp; Corporate Partnerships · Farm Aggregation
+            </p>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#1E2923] tracking-tight">
+              Bagged Farm Products Cultivated &amp; Aggregated on Contract
+            </h2>
+            <p className="text-sm sm:text-base text-[#526058] leading-relaxed">
+              We welcome partnerships with NGOs, humanitarian organizations, and private agribusiness companies to act as their trusted Borno South aggregator—organizing local farmers to cultivate, clean, weigh, and bag soya beans, maize, groundnut, millet, and rice.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('contact', 'NGO & Corporate Aggregation')}
+            className="inline-flex items-center gap-2 px-5 py-3 bg-[#0D5C2E] text-white text-sm font-semibold rounded-lg hover:bg-[#094220] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Discuss Aggregation Contract</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {AGGREGATION_CROPS.map((crop) => (
+            <article
+              key={crop.id}
+              className="bg-white border border-[#E4E0D5] rounded-2xl overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3F1EA]">
+                  <SafeImage
+                    src={crop.bagImage}
+                    alt={crop.imageAlt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-6 space-y-4">
+                  <div className="text-xs text-[#526058] font-medium">
+                    <span className="font-mono text-[#0D5C2E]">{crop.index}</span>
+                    <span aria-hidden="true"> · </span>
+                    <span>{crop.packaging}</span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <h3 className="font-display font-bold text-xl text-[#1E2923]">
+                      {crop.name}
+                    </h3>
+                    <p className="text-sm text-[#526058] leading-relaxed">
+                      {crop.shortDesc}
+                    </p>
+                  </div>
+                  <ul className="space-y-2 pt-1">
+                    {crop.partnerUseCases.map((useCase) => (
+                      <li key={useCase} className="flex items-start gap-2 text-xs text-[#1E2923]">
+                        <Check className="w-4 h-4 text-[#0D5C2E] shrink-0 mt-0.5" aria-hidden="true" />
+                        <span>{useCase}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-3 flex items-center justify-between gap-3 border-t border-[#E4E0D5]/70">
+                <span className="text-xs text-[#526058] truncate">{crop.sourcingZones}</span>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact', crop.name)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0D5C2E] rounded-lg hover:bg-[#094220] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span>Partner on {crop.name}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          ))}
+
+          {/* Institutional Aggregation Capabilities Card */}
+          <article className="bg-[#F3F1EA] border border-[#E4E0D5] rounded-2xl p-6 flex flex-col justify-between space-y-6">
+            <div className="space-y-4">
+              <p className="text-xs font-mono font-semibold text-[#0D5C2E] uppercase tracking-wider">
+                Why Partner With BME
+              </p>
+              <h3 className="font-display font-bold text-xl text-[#1E2923]">
+                End-to-End Farm-to-Warehouse Aggregation
+              </h3>
+              <div className="divide-y divide-[#E4E0D5]">
+                {NGO_PARTNERSHIP_HIGHLIGHTS.map((item) => (
+                  <div key={item.title} className="py-3 first:pt-0 last:pb-0 space-y-1">
+                    <p className="text-xs font-semibold text-[#1E2923]">{item.title}</p>
+                    <p className="text-xs text-[#526058] leading-relaxed">{item.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('contact', 'NGO & Corporate Aggregation')}
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0D5C2E] text-white text-sm font-semibold rounded-lg hover:bg-[#094220] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Request Multi-Crop Program</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </article>
+        </div>
       </section>
 
       {/* Market & Distribution Network */}

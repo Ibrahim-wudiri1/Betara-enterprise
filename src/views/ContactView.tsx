@@ -9,6 +9,7 @@ interface ContactViewProps {
 
 const INQUIRY_TOPICS = [
   'Bulk Feed Order',
+  'NGO & Corporate Aggregation',
   'Investment & Partnership',
   'Crop Residue Supplier',
   'General Inquiry',
@@ -21,6 +22,15 @@ const FEED_PRODUCTS = [
   'Multiple Feed Types (Sold Separately)',
 ] as const;
 
+const AGGREGATION_CROP_OPTIONS = [
+  'Soya Beans',
+  'Maize',
+  'Groundnut',
+  'Millet',
+  'Rice',
+  'Multi-Crop Aggregation Program',
+] as const;
+
 export function ContactView({ presetTopic }: ContactViewProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
@@ -28,6 +38,9 @@ export function ContactView({ presetTopic }: ContactViewProps) {
   const [topic, setTopic] = useState<string>('Bulk Feed Order');
   const [productInterest, setProductInterest] = useState<string>('Sorghum Stalks');
   const [bagQuantity, setBagQuantity] = useState('');
+  const [organizationName, setOrganizationName] = useState('');
+  const [aggregationCrop, setAggregationCrop] = useState<string>('Soya Beans');
+  const [aggregationVolume, setAggregationVolume] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submittedPayload, setSubmittedPayload] = useState<{
@@ -46,6 +59,18 @@ export function ContactView({ presetTopic }: ContactViewProps) {
     ) {
       setTopic('Bulk Feed Order');
       setProductInterest(presetTopic);
+    } else if (
+      presetTopic === 'Soya Beans' ||
+      presetTopic === 'Maize' ||
+      presetTopic === 'Groundnut' ||
+      presetTopic === 'Millet' ||
+      presetTopic === 'Rice'
+    ) {
+      setTopic('NGO & Corporate Aggregation');
+      setAggregationCrop(presetTopic);
+    } else if (presetTopic === 'NGO & Corporate Aggregation') {
+      setTopic('NGO & Corporate Aggregation');
+      setAggregationCrop('Multi-Crop Aggregation Program');
     } else if (INQUIRY_TOPICS.includes(presetTopic as (typeof INQUIRY_TOPICS)[number])) {
       setTopic(presetTopic);
     }
@@ -78,7 +103,11 @@ export function ContactView({ presetTopic }: ContactViewProps) {
     setError('');
 
     const subject = `[BME Website] ${topic}${
-      topic === 'Bulk Feed Order' ? ` — ${productInterest}` : ''
+      topic === 'Bulk Feed Order'
+        ? ` — ${productInterest}`
+        : topic === 'NGO & Corporate Aggregation'
+          ? ` — ${aggregationCrop}`
+          : ''
     } (${trimmedName})`;
 
     const lines = [
@@ -89,6 +118,13 @@ export function ContactView({ presetTopic }: ContactViewProps) {
         ? [
             `Feed Product: ${productInterest}`,
             `Estimated Bags / Quantity: ${bagQuantity.trim() || 'To be discussed'}`,
+          ]
+        : []),
+      ...(topic === 'NGO & Corporate Aggregation'
+        ? [
+            `Organization / Company: ${organizationName.trim() || 'Not provided'}`,
+            `Target Aggregation Crop: ${aggregationCrop}`,
+            `Estimated Volume (Bags / Tonnes): ${aggregationVolume.trim() || 'To be discussed'}`,
           ]
         : []),
       `Sender Name: ${trimmedName}`,
@@ -318,6 +354,67 @@ export function ContactView({ presetTopic }: ContactViewProps) {
                       placeholder="e.g. 25 bags or 1 truckload"
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E4E0D5] rounded-lg text-[#1E2923] focus:outline-none focus:ring-2 focus:ring-[#0D5C2E]/25 focus:border-[#0D5C2E]"
                     />
+                  </div>
+                </div>
+              )}
+
+              {topic === 'NGO & Corporate Aggregation' && (
+                <div className="space-y-4 p-4 rounded-xl bg-[#F3F1EA] border border-[#E4E0D5]">
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="contact-organization"
+                      className="block text-sm font-medium text-[#1E2923]"
+                    >
+                      NGO / Company Name
+                    </label>
+                    <input
+                      id="contact-organization"
+                      type="text"
+                      value={organizationName}
+                      onChange={(e) => setOrganizationName(e.target.value)}
+                      placeholder="e.g. North-East Agro Partners or Humanitarian NGO"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E4E0D5] rounded-lg text-[#1E2923] focus:outline-none focus:ring-2 focus:ring-[#0D5C2E]/25 focus:border-[#0D5C2E]"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-aggregation-crop"
+                        className="block text-sm font-medium text-[#1E2923]"
+                      >
+                        Target Farm Product
+                      </label>
+                      <select
+                        id="contact-aggregation-crop"
+                        value={aggregationCrop}
+                        onChange={(e) => setAggregationCrop(e.target.value)}
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E4E0D5] rounded-lg text-[#1E2923] focus:outline-none focus:ring-2 focus:ring-[#0D5C2E]/25 focus:border-[#0D5C2E]"
+                      >
+                        {AGGREGATION_CROP_OPTIONS.map((crop) => (
+                          <option key={crop} value={crop}>
+                            {crop}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="contact-aggregation-volume"
+                        className="block text-sm font-medium text-[#1E2923]"
+                      >
+                        Target Volume (Bags / Tonnes)
+                      </label>
+                      <input
+                        id="contact-aggregation-volume"
+                        type="text"
+                        value={aggregationVolume}
+                        onChange={(e) => setAggregationVolume(e.target.value)}
+                        placeholder="e.g. 500 bags (50kg) or 25 metric tonnes"
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#E4E0D5] rounded-lg text-[#1E2923] focus:outline-none focus:ring-2 focus:ring-[#0D5C2E]/25 focus:border-[#0D5C2E]"
+                      />
+                    </div>
                   </div>
                 </div>
               )}

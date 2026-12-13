@@ -113,6 +113,31 @@ export const MEDIA_ASSETS: MediaAsset[] = [
     label: 'Rural Women Harvest Partners',
     caption: 'Supporting rural farming households in Biu, Hawul, and Kwaya-Kusar with post-harvest income.',
   },
+  {
+    path: '/src/assets/images/soya_beans_bags_1795774987634.jpg',
+    label: 'Bagged Soya Beans Warehouse Stock',
+    caption: 'Cleaned and sorted soya beans packed in 50kg and 100kg woven sacks for NGO and corporate partners.',
+  },
+  {
+    path: '/src/assets/images/maize_bags_1795774988358.jpg',
+    label: 'Bagged Maize Harvest Inventory',
+    caption: 'Dry-season ready maize kernels aggregated and palletized in Biu for institutional off-takers.',
+  },
+  {
+    path: '/src/assets/images/groundnut_bags_1795775005828.jpg',
+    label: 'Bagged Groundnuts Storage',
+    caption: 'Raw groundnuts aggregated from rural farming communities and stacked in protective sacks.',
+  },
+  {
+    path: '/src/assets/images/millet_bags_1795774988930.jpg',
+    label: 'Bagged Pearl Millet Supply',
+    caption: 'Sorted pearl millet grain packed in woven bags through our cooperative farming network.',
+  },
+  {
+    path: '/src/assets/images/rice_bags_1795774989061.jpg',
+    label: 'Bagged Rice Aggregation Stock',
+    caption: 'Locally farmed Nigerian rice bagged and stored for humanitarian programs and corporate buyers.',
+  },
 ];
 
 export interface ProductItem {
@@ -193,26 +218,161 @@ export const CORE_PRODUCTS: ProductItem[] = [
   },
 ];
 
+export interface AggregationCrop {
+  id: 'soya-beans' | 'maize' | 'groundnut' | 'millet' | 'rice';
+  index: string;
+  name: string;
+  shortDesc: string;
+  packaging: string;
+  sourcingZones: string;
+  partnerUseCases: string[];
+  bagImage: string;
+  imageAlt: string;
+}
+
+export const AGGREGATION_CROPS: AggregationCrop[] = [
+  {
+    id: 'soya-beans',
+    index: '01',
+    name: 'Soya Beans',
+    shortDesc:
+      'High-protein soya beans cultivated and aggregated through partner farmer groups for agro-processors, food programs, and feed millers.',
+    packaging: '50kg & 100kg woven sacks',
+    sourcingZones: 'Biu, Hawul & Kwaya-Kusar',
+    partnerUseCases: [
+      'NGO nutrition & food security programs',
+      'Oil-milling & protein-meal processors',
+      'Contract outgrower harvest aggregation',
+    ],
+    bagImage: '/src/assets/images/soya_beans_bags_1795774987634.jpg',
+    imageAlt: 'Open and stacked woven bags of clean soya beans in the aggregation warehouse',
+  },
+  {
+    id: 'maize',
+    index: '02',
+    name: 'Maize',
+    shortDesc:
+      'Dry, cleaned yellow and white maize aggregated directly from smallholder farms and palletized for bulk institutional delivery.',
+    packaging: '50kg & 100kg woven sacks',
+    sourcingZones: 'Biu, Hawul & Kwaya-Kusar',
+    partnerUseCases: [
+      'Humanitarian grain reserves & relief supply',
+      'Commercial grain off-takers & millers',
+      'Livestock & poultry feed manufacturers',
+    ],
+    bagImage: '/src/assets/images/maize_bags_1795774988358.jpg',
+    imageAlt: 'Open woven sacks brimming with dried yellow maize kernels alongside palletized bags',
+  },
+  {
+    id: 'groundnut',
+    index: '03',
+    name: 'Groundnut',
+    shortDesc:
+      'Quality Borno South groundnuts sourced via contract farming partnerships, cleaned, bagged, and stored moisture-safe for dispatch.',
+    packaging: '50kg & 100kg jute/woven sacks',
+    sourcingZones: 'Biu, Hawul & Kwaya-Kusar',
+    partnerUseCases: [
+      'Edible oil & confectionery processors',
+      'NGO livelihood & seed-support schemes',
+      'Regional wholesale commodity buyers',
+    ],
+    bagImage: '/src/assets/images/groundnut_bags_1795775005828.jpg',
+    imageAlt: 'Open jute sack filled with raw shelled groundnut kernels next to stacked warehouse bags',
+  },
+  {
+    id: 'millet',
+    index: '04',
+    name: 'Millet',
+    shortDesc:
+      'Resilient Borno pearl millet farmed with local cooperatives, winnowed clean, and packed in durable sacks for bulk partners.',
+    packaging: '50kg & 100kg woven sacks',
+    sourcingZones: 'Biu, Hawul & Kwaya-Kusar',
+    partnerUseCases: [
+      'Humanitarian food distribution baskets',
+      'Beverage, flour & cereal manufacturers',
+      'Seasonal grain buffer stock procurement',
+    ],
+    bagImage: '/src/assets/images/millet_bags_1795774988930.jpg',
+    imageAlt: 'Open woven bags filled with golden-grey pearl millet grains inside an aggregation warehouse',
+  },
+  {
+    id: 'rice',
+    index: '05',
+    name: 'Rice',
+    shortDesc:
+      'Locally cultivated Nigerian rice aggregated from partner rice farmers, packed cleanly in 50kg bags for institutional and corporate off-take.',
+    packaging: '50kg woven sacks',
+    sourcingZones: 'Biu & Borno South river basins',
+    partnerUseCases: [
+      'NGO & relief food procurement',
+      'Corporate food supply & bulk distributors',
+      'Guaranteed-offtake farmer aggregation',
+    ],
+    bagImage: '/src/assets/images/rice_bags_1795774989061.jpg',
+    imageAlt: 'Open and stacked 50kg woven sacks filled with clean Nigerian parboiled rice',
+  },
+];
+
+export const NGO_PARTNERSHIP_HIGHLIGHTS = [
+  {
+    title: 'Direct Outgrower Coordination',
+    detail: 'Mobilize our 200+ partner crop farmers across Biu, Hawul, and Kwaya-Kusar to cultivate target crops for your organization.',
+  },
+  {
+    title: '20+ Field Purchasing Agents',
+    detail: 'Dedicated community agents oversee harvest collection, moisture checks, weighing, and rural aggregation.',
+  },
+  {
+    title: 'Standardized Bagging & Storage',
+    detail: 'Clean sorting into 50kg or 100kg woven sacks on raised wooden pallets inside our Biu warehouse facilities.',
+  },
+  {
+    title: 'Circular Zero-Waste Advantage',
+    detail: 'Partners benefit from lower farm-gate coordination costs because we also purchase the post-harvest stalks, hay, and husks.',
+  },
+];
+
 export const TRACK_RECORD_METRICS = [
   {
     value: '2,000 Bags',
-    label: 'Stock Purchased & Sold (From 2026)',
-    detail: '100% of reported 2026 inventory cleared to buyers',
+    label: 'Total Bags Sold (2024–2026)',
+    detail: 'Cumulative 2024–2026 stock purchased and sold across Borno South',
   },
   {
     value: '₦12.0M',
-    label: 'Calculated Sales Revenue',
-    detail: '2,000 bags at ₦6,000/bag (~₦8,000,000 profit from 2026)',
+    label: 'Total Sales Revenue (2024–2026)',
+    detail: 'Grew from 600 bags (₦3.6M) in Season 1 to 2,000 bags total',
   },
   {
-    value: '~50 / wk',
-    label: 'Regular Biu Market Buyers',
-    detail: 'Active weekly demand from livestock producers',
+    value: '10 Youths',
+    label: 'Employed & Mentored',
+    detail: '10 young people employed plus hands-on training alongside 20+ agents',
   },
   {
     value: '200+',
     label: 'Partner Supplier Farmers',
-    detail: 'Ready to supply post-harvest crop residues',
+    detail: 'Supplying residues & feeding ~50 weekly Biu Market buyers',
+  },
+];
+
+export const COMMUNITY_SDG_IMPACT = [
+  {
+    kicker: 'SDG 2 · No Hunger',
+    title: 'More Milk and Meat for Families',
+    description:
+      'Preserving clean sorghum stalks, groundnut hay, and cowpea husks keeps cattle, goats, and sheep healthy all year so local families have more milk and meat.',
+  },
+  {
+    kicker: 'SDG 13 · Clean Air',
+    title: 'Stopping Burning for Clean Air',
+    description:
+      'By buying leftover stalks and husks directly from farms after harvest, we stop open-field residue burning so communities breathe clean air.',
+  },
+  {
+    kicker: 'Youth Employment & Training',
+    title: '10 Young People Working & Learning',
+    description:
+      'Alongside 20+ seasonal purchasing agents, we give work to 10 young people and teach young people how to start and grow their own agricultural feed trade.',
   },
 ];
 
@@ -293,12 +453,12 @@ export const STARTER_BLOG_POSTS: Omit<BlogPost, 'id'>[] = [
     slug: 'turning-post-harvest-residues-into-dry-season-feed-biu',
     category: 'Harvest Sourcing',
     excerpt:
-      'How Betara Muhammad Enterprises partners with 200+ farmers across Biu, Hawul, and Kwaya-Kusar to stop field burning and preserve feed for livestock.',
-    content: `Every harvest season across Biu, Hawul, and Kwaya-Kusar, farming communities produce vast quantities of sorghum stalks, groundnut hay, and cowpea husks. Without reliable buyers, many farmers resort to burning these residues to clear land—creating smoke pollution while destroying valuable livestock nutrition.
+      'How Betara Muhammad Enterprises stops field burning for clean air (SDG 13) and gives families more milk and meat (SDG 2) across Biu, Hawul, and Kwaya-Kusar.',
+    content: `Every harvest season across Biu, Hawul, and Kwaya-Kusar, farming communities produce vast quantities of sorghum stalks, groundnut hay, and cowpea husks. Without reliable buyers, many farmers burn these residues to clear land—filling the air with smoke while destroying valuable livestock nutrition.
 
-At Betara Muhammad Enterprises, our field team works directly alongside individual farmers and local cooperatives immediately after harvest. Instead of letting crop residues go to waste, we purchase them at fair market value, generating immediate extra income for crop-producing households.
+At Betara Muhammad Enterprises, our field team works directly alongside 200+ local farmers and cooperatives immediately after harvest. Instead of letting crop residues burn, we buy them at fair value so burning stops and the air becomes clean—supporting SDG 13 (Clean Air).
 
-Those materials are transported to our storage facilities in Biu, carefully protected from moisture, and held ready for livestock farmers when dry-season pasture becomes scarce. From our 2026 operations, this circular agricultural model has cleared 2,000 bags (₦12.0 million in sales) and built weekly demand among roughly 50 livestock farmers at Biu Market.`,
+Those preserved materials keep cattle, goats, and sheep nourished through the dry season, helping herds produce more milk and meat for families across our communities—supporting SDG 2 (No Hunger). Between 2024 and 2026, we grew from 600 bags (₦3.6 million) in our first season to 2,000 bags sold for ₦12 million in total, serving roughly 50 weekly livestock farmers at Biu Market.`,
     coverImage: '/assets/aistudio/IMG-20261122-WA0026_2b9237f5.jpg',
     authorName: 'Inuwa Betara Muhammad',
     published: true,
@@ -311,10 +471,10 @@ Those materials are transported to our storage facilities in Biu, carefully prot
     slug: 'why-we-supply-feed-products-separately',
     category: 'Livestock Feed',
     excerpt:
-      'Keeping every agricultural by-product in its pure, natural form gives cattle, goat, and sheep farmers full control over herd rations.',
+      'Keeping every agricultural by-product pure and unmixed helps cattle, goat, and sheep farmers produce more milk and meat for families.',
     content: `Livestock nutrition needs vary widely between dairy cows, fattening bulls, breeding goats, and sheep. Rather than pre-mixing residues where buyers cannot inspect individual ingredients, Betara Muhammad Enterprises sells Sorghum Stalks, Groundnut Hay, and Cowpea Husks separately in their natural form.
 
-When cattle, goat, and sheep farmers inspect our woven sacks of cowpea husks or compressed groundnut hay bales, they see clean, unadulterated material dried properly before storage. Buyers can combine roughage and legume residues in the exact proportions their herds require.
+When cattle, goat, and sheep farmers inspect our woven sacks of cowpea husks or compressed groundnut hay bales, they see clean, unadulterated material dried properly before storage. Healthy, well-fed animals mean stronger milk yields and better meat supply for households—advancing SDG 2 (No Hunger).
 
 Whether you need single sacks at Biu Market or bulk loads across North-East Nigeria, our quality standard stays consistent from farm gate to delivery.`,
     coverImage: '/assets/aistudio/IMG-20261122-WA0030_01cb2f1f.jpg',
@@ -325,21 +485,21 @@ Whether you need single sacks at Biu Market or bulk loads across North-East Nige
     isStarter: true,
   },
   {
-    title: 'Adding 2,100-Bag Seasonal Capacity: Inside Our ₦15 Million Expansion Roadmap',
+    title: 'From 600 Bags in Season One to 2,000 Bags: Inside Our ₦15 Million Expansion Roadmap',
     slug: 'scaling-to-2100-bags-expansion-roadmap',
     category: 'Expansion',
     excerpt:
-      'Building on 2,000 bags sold from 2026 (₦12.0M in revenue), we are expanding warehouse capacity and purchasing volume across Borno South.',
-    content: `Demand at Biu Market and across North-East Nigeria has consistently outpaced our current storage footprint. Alongside our owned Biu warehouse, Betara Muhammad Enterprises already rents supplemental storage space to keep pace with farmer orders.
+      'After growing from 600 bags (₦3.6M) in our first season to 2,000 bags (₦12M total) from 2024 to 2026, we are expanding warehouse capacity across Borno South.',
+    content: `In our first season, Betara Muhammad Enterprises sold 600 bags for ₦3.6 million. After that, strong demand from Biu Market and across North-East Nigeria helped us grow to 2,000 bags sold for ₦12 million in total from 2024 to 2026—outgrowing our owned warehouse and requiring supplemental rented storage.
 
-Following 2,000 bags sold from 2026 (₦12,000,000 in sales revenue), our next milestone is adding 2,100 bags of dedicated seasonal purchasing capacity through a structured ₦15,000,000 investment plan:
+Building on our 2,000-bag 2024–2026 track record (₦12,000,000 in cumulative sales revenue), our next milestone is adding 2,100 bags of dedicated seasonal purchasing capacity through a structured ₦15,000,000 investment plan:
 • ₦6,300,000 allocated directly to purchasing 2,100 bags of feed
 • ₦3,000,000 dedicated to expanding owned warehouse capacity in Biu
 • ₦1,000,000 for rural transportation and logistics
 • ₦1,000,000 for pallets and improved moisture-safe storage
 • ₦3,700,000 in working capital
 
-Once executed, this expansion is projected to serve approximately 500 livestock farmers, create 4 additional permanent roles, and generate projected seasonal revenue of ₦16.8 million (with projected profit of ₦10.5 million, subject to market conditions).`,
+Once executed, this expansion is projected to serve approximately 500 livestock farmers, expand youth jobs and training alongside our 10 employed youths and 20+ seasonal agents, and generate projected seasonal revenue of ₦16.8 million (with projected profit of ₦10.5 million, subject to market conditions).`,
     coverImage: '/assets/aistudio/IMG-20261122-WA0032_dde8354e.jpg',
     authorName: 'Inuwa Betara Muhammad',
     published: true,
@@ -348,16 +508,18 @@ Once executed, this expansion is projected to serve approximately 500 livestock 
     isStarter: true,
   },
   {
-    title: 'Official Corporate Registration Milestone & 2026 Sourcing Outlook',
+    title: 'Youth Employment, Registration BN9861689 & Our SDG Impact Across Borno South',
     slug: 'corporate-registration-milestone-2026-outlook',
     category: 'Company News',
     excerpt:
-      'Registered under BN9861689 in 2026, Betara Muhammad Enterprises strengthens partnerships with cooperatives, NGOs, and regional buyers.',
-    content: `Established in 2024 and officially registered in 2026 under Business Registration Number BN9861689, Betara Muhammad Enterprises has built an active workforce of 5 permanent staff and more than 20 contract workers and purchasing agents across Borno South.
+      'From 2024 to 2026, we sold 2,000 bags, created work for 10 young people, trained aspiring youth agripreneurs, and delivered SDG 2 and SDG 13 impact.',
+    content: `Established in 2024 and officially registered in 2026 under Business Registration Number BN9861689, Betara Muhammad Enterprises has grown from 600 bags (₦3.6 million) in its first season to 2,000 bags sold for ₦12 million in total across 2024–2026.
 
-Formal registration positions our enterprise to deepen partnerships with agricultural development organisations, financial institutions, livestock associations, and private investors committed to sustainable rural trade.
+Today we give work to 10 young people directly and teach young people how to start this agricultural residue business—working alongside more than 20 seasonal contract workers and purchasing agents across Borno South.
 
-Our long-term vision remains clear: becoming Borno State's most trusted animal feed supplier, scaling nationwide distribution across Nigeria, and establishing a modern animal feed processing factory.`,
+Our impact aligns directly with two Sustainable Development Goals: SDG 2 (No Hunger), by supplying preserved livestock feed that gives families more milk and meat; and SDG 13 (Clean Air), by stopping crop-residue burning so rural and urban air remains clean.
+
+Formal registration also strengthens our partnerships with NGOs, corporate crop aggregation clients, agricultural cooperatives, financial institutions, and private investors committed to sustainable rural trade.`,
     coverImage: '/assets/aistudio/IMG-20261122-WA0033_376de3ae.jpg',
     authorName: 'Inuwa Betara Muhammad',
     published: true,

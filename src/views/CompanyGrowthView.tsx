@@ -1,9 +1,12 @@
 import { ArrowRight, Building2, Check, Sprout, Users } from 'lucide-react';
 import {
+  AGGREGATION_CROPS,
+  COMMUNITY_SDG_IMPACT,
   COMPANY_INFO,
   INVESTMENT_ALLOCATION,
   MEDIA_ASSETS,
   NavPage,
+  NGO_PARTNERSHIP_HIGHLIGHTS,
   TRACK_RECORD_METRICS,
 } from '../data/companyData';
 import { SafeImage } from '../components/SafeImage';
@@ -20,26 +23,27 @@ const COMPETITIVE_ADVANTAGES = [
   'Owned Biu warehouse supplemented by additional rented storage facilities',
   'Active distribution operations across North-East Nigeria',
   'Circular model connecting crop farmers directly with livestock producers',
+  'Contract farming & multi-crop aggregation capability for soya beans, maize, groundnut, millet, and rice',
   'Strong potential for nationwide geographical expansion',
 ];
 
 const IMPACT_TARGETS = [
-  'Serving approximately 500 livestock farmers',
-  'Creating 4 additional employment opportunities',
-  'Providing extra post-harvest income for crop farmers',
-  'Reducing environmental pollution from residue burning',
-  'Improving year-round livestock feed availability',
-  'Supporting herders during dry-season feed shortages',
+  'SDG 2 — No Hunger: Helping livestock produce more milk and meat for families',
+  'SDG 13 — Clean Air: Stopping open-field residue burning so the air stays clean',
+  'Giving work to 10 young people and teaching youth how to start this business',
+  'Operating with 20+ seasonal contract workers and rural purchasing agents',
+  'Serving approximately 500 livestock farmers at full expansion capacity',
+  'Providing extra post-harvest income for crop farmers across Borno South',
   'Strengthening agricultural trade across rural communities',
 ];
 
 const PARTNER_TYPES = [
+  'NGOs & humanitarian food security programmes',
+  'Corporate commodity off-takers & agro-processors',
   'Private investors',
   'Government agricultural programmes',
-  'Development organisations and NGOs',
   'Financial institutions',
-  'Agricultural cooperatives',
-  'Livestock associations',
+  'Agricultural cooperatives & livestock associations',
   'Agricultural suppliers and distributors',
 ];
 
@@ -108,13 +112,16 @@ export function CompanyGrowthView({ onNavigate }: CompanyGrowthViewProps) {
 
       {/* 3. Track Record, Workforce & Infrastructure */}
       <section className="space-y-8">
-        <div className="space-y-2 max-w-2xl">
+        <div className="space-y-2 max-w-3xl">
           <p className="text-xs font-medium text-[#0D5C2E] uppercase tracking-wider">
-            Verified Track Record · Est. 2024 &amp; Scaled From 2026
+            Verified Track Record · 2024–2026 Cumulative Growth
           </p>
           <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#1E2923]">
-            Operational Proof, Workforce &amp; Storage Infrastructure
+            Operational Proof, Youth Employment &amp; Storage Infrastructure
           </h2>
+          <p className="text-sm sm:text-base text-[#526058] leading-relaxed">
+            In our first season, we sold <strong className="text-[#1E2923]">600 bags for ₦3.6 million</strong>. After that, we grew steadily to <strong className="text-[#1E2923]">2,000 bags sold for ₦12 million in total</strong> across 2024–2026.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -133,10 +140,10 @@ export function CompanyGrowthView({ onNavigate }: CompanyGrowthViewProps) {
               <Users className="w-5 h-5 text-[#0D5C2E] shrink-0 mt-1" aria-hidden="true" />
               <div className="space-y-1.5">
                 <h3 className="font-display font-bold text-lg text-[#1E2923]">
-                  Workforce &amp; Community Employment
+                  Youth Employment, Training &amp; Seasonal Agents
                 </h3>
                 <p className="text-sm text-[#526058] leading-relaxed">
-                  Betara Muhammad Enterprises operates with <strong className="text-[#1E2923]">5 permanent staff members</strong> and more than <strong className="text-[#1E2923]">20 contract workers and purchasing agents</strong> sourcing agricultural residues directly from rural farming communities.
+                  Betara Muhammad Enterprises gives work directly to <strong className="text-[#1E2923]">10 young people</strong> and actively <strong className="text-[#1E2923]">teaches young people how to start this agricultural residue business</strong>—working alongside more than <strong className="text-[#1E2923]">20 seasonal contract workers and purchasing agents</strong> sourcing directly from rural farming communities.
                 </p>
               </div>
             </div>
@@ -175,7 +182,7 @@ export function CompanyGrowthView({ onNavigate }: CompanyGrowthViewProps) {
               ₦15,000,000 Investment Allocation Plan (+2,100 Additional Bags)
             </h2>
             <p className="text-sm sm:text-base text-[#526058]">
-              Structured capital deployment to add 2,100 bags of seasonal intake capacity beyond our 2,000-bag 2026 milestone, expand Biu warehouse infrastructure, and strengthen North-East distribution.
+              Structured capital deployment to add 2,100 bags of seasonal intake capacity beyond our 2,000-bag 2024–2026 cumulative milestone (₦12.0M total sales), expand Biu warehouse infrastructure, and strengthen North-East distribution.
             </p>
           </div>
           <button
@@ -272,13 +279,29 @@ export function CompanyGrowthView({ onNavigate }: CompanyGrowthViewProps) {
         <div className="bg-white border border-[#E4E0D5] rounded-2xl p-6 sm:p-8 space-y-5">
           <div className="space-y-1">
             <p className="text-xs font-medium text-[#0D5C2E] uppercase tracking-wider">
-              Social &amp; Environmental Impact
+              Social, Youth &amp; Environmental Impact (UN SDGs)
             </p>
             <h3 className="font-display font-bold text-2xl text-[#1E2923]">
-              Turning Waste Into Rural Prosperity
+              SDG 2 (No Hunger), SDG 13 (Clean Air) &amp; Youth Skills
             </h3>
           </div>
-          <ul className="space-y-2.5">
+          <div className="grid grid-cols-1 gap-3">
+            {COMMUNITY_SDG_IMPACT.map((sdg) => (
+              <div
+                key={sdg.kicker}
+                className="bg-[#F3F1EA] border border-[#E4E0D5] rounded-xl p-4 space-y-1"
+              >
+                <p className="font-mono text-xs font-semibold text-[#0D5C2E] uppercase tracking-wider">
+                  {sdg.kicker}
+                </p>
+                <p className="font-display font-bold text-base text-[#1E2923]">{sdg.title}</p>
+                <p className="text-xs sm:text-sm text-[#526058] leading-relaxed">
+                  {sdg.description}
+                </p>
+              </div>
+            ))}
+          </div>
+          <ul className="space-y-2.5 pt-2 border-t border-[#E4E0D5]">
             {IMPACT_TARGETS.map((item) => (
               <li key={item} className="flex items-start gap-2.5 text-sm text-[#1E2923]">
                 <Sprout className="w-4 h-4 text-[#0D5C2E] shrink-0 mt-0.5" aria-hidden="true" />
@@ -346,6 +369,68 @@ export function CompanyGrowthView({ onNavigate }: CompanyGrowthViewProps) {
               <li>• Develop a nationwide distribution network</li>
               <li>• Become a recognised national feed supplier</li>
             </ul>
+          </div>
+        </div>
+
+        {/* NGO & Corporate Crop Aggregation Partnership Block */}
+        <div className="pt-8 border-t border-[#E4E0D5] space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-2 max-w-3xl">
+              <p className="text-xs font-medium text-[#0D5C2E] uppercase tracking-wider">
+                NGO &amp; Corporate Aggregator Services
+              </p>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#1E2923]">
+                Contract Farming &amp; Harvest Aggregation for Institutional Partners
+              </h3>
+              <p className="text-sm sm:text-base text-[#526058] leading-relaxed">
+                Alongside our animal feed operations, we accept partnerships with NGOs and private companies to act as their on-ground aggregator—organizing local farming communities to cultivate, clean, bag, and store <strong className="text-[#1E2923]">soya beans, maize, groundnut, millet, and rice</strong>.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact', 'NGO & Corporate Aggregation')}
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#0D5C2E] text-white text-sm font-semibold rounded-lg hover:bg-[#094220] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Partner as an Aggregator Client</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {NGO_PARTNERSHIP_HIGHLIGHTS.map((item) => (
+              <div
+                key={item.title}
+                className="bg-white border border-[#E4E0D5] rounded-xl p-5 space-y-1.5"
+              >
+                <p className="text-sm font-semibold text-[#1E2923]">{item.title}</p>
+                <p className="text-xs text-[#526058] leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            {AGGREGATION_CROPS.map((crop) => (
+              <button
+                key={crop.id}
+                type="button"
+                onClick={() => onNavigate('contact', crop.name)}
+                className="group text-left bg-white border border-[#E4E0D5] rounded-xl overflow-hidden hover:border-[#0D5C2E] transition-colors cursor-pointer"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#F3F1EA]">
+                  <SafeImage
+                    src={crop.bagImage}
+                    alt={crop.imageAlt}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-3 space-y-0.5">
+                  <p className="text-sm font-semibold text-[#1E2923] group-hover:text-[#0D5C2E]">
+                    {crop.name}
+                  </p>
+                  <p className="text-[11px] text-[#526058] truncate">{crop.packaging}</p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 
